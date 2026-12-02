@@ -28,7 +28,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
@@ -46,8 +45,9 @@ fun DetalheChamadoScreen(
     uiState: ChamadosUiState,
     chamadoId: Int,
     onVoltarClick: () -> Unit,
-    onExcluirClick: (Chamado) -> Unit = {},
     onTentarNovamente: () -> Unit,
+    onExcluirClick: (Chamado) -> Unit,
+    exclusaoEmAndamento: Boolean,
     modifier: Modifier = Modifier
 ) {
     val chamado = (uiState as? ChamadosUiState.Content)
@@ -55,7 +55,6 @@ fun DetalheChamadoScreen(
         ?.find { it.id == chamadoId }
 
     var exibindoConfirmacaoExclusao by rememberSaveable { mutableStateOf(false) }
-    var exclusaoEmAndamento by rememberSaveable { mutableStateOf(false) }
 
     Column(
         modifier = modifier
@@ -65,8 +64,6 @@ fun DetalheChamadoScreen(
     ) {
         CabecalhoDetalhe(
             titulo = stringResource(R.string.detalhe_titulo),
-            textoVoltar = stringResource(R.string.voltar),
-            contentDescriptionVoltar = stringResource(R.string.cd_voltar),
             aoVoltar = onVoltarClick,
             modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp)
         )
@@ -184,9 +181,9 @@ fun DetalheChamadoScreen(
                 onClick = { exibindoConfirmacaoExclusao = true },
                 enabled = !exclusaoEmAndamento,
                 shape = RoundedCornerShape(10.dp),
-                border = BorderStroke(1.dp, colorResource(R.color.prioridade_alta)),
+                border = BorderStroke(1.dp, colorResource(R.color.action_error)),
                 colors = ButtonDefaults.outlinedButtonColors(
-                    contentColor = colorResource(R.color.prioridade_alta),
+                    contentColor = colorResource(R.color.action_error),
                     disabledContentColor = colorResource(R.color.text_secondary)
                 ),
                 modifier = Modifier
@@ -220,7 +217,6 @@ fun DetalheChamadoScreen(
                 TextButton(
                     onClick = {
                         if (!exclusaoEmAndamento) {
-                            exclusaoEmAndamento = true
                             exibindoConfirmacaoExclusao = false
                             onExcluirClick(chamado)
                         }

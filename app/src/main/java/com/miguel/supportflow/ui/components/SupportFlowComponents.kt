@@ -80,11 +80,10 @@ fun CabecalhoSuporte(
 @Composable
 fun CabecalhoDetalhe(
     titulo: String,
-    textoVoltar: String,
-    contentDescriptionVoltar: String,
     aoVoltar: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val rotuloDaAcao = stringResource(R.string.cd_voltar)
     CabecalhoFundo(modifier = modifier, paddingTop = 8.dp) {
         Column {
             Row(
@@ -92,7 +91,7 @@ fun CabecalhoDetalhe(
                 modifier = Modifier
                     .clip(RoundedCornerShape(50))
                     .clickable(
-                        onClickLabel = contentDescriptionVoltar,
+                        onClickLabel = rotuloDaAcao,
                         role = Role.Button,
                         onClick = aoVoltar
                     )
@@ -106,7 +105,7 @@ fun CabecalhoDetalhe(
                 )
                 Spacer(modifier = Modifier.width(4.dp))
                 Text(
-                    text = textoVoltar,
+                    text = stringResource(R.string.voltar),
                     style = MaterialTheme.typography.bodyLarge,
                     color = Color.White
                 )
@@ -122,7 +121,7 @@ fun CabecalhoDetalhe(
 }
 
 @Composable
-fun ChipBadge(
+private fun ChipBadge(
     texto: String,
     corDeFundo: Color,
     modifier: Modifier = Modifier,
@@ -294,10 +293,10 @@ fun EstadoErro(
             onClick = aoTentarNovamente,
             colors = ButtonDefaults.buttonColors(
                 containerColor = colorResource(R.color.brand_blue),
-                contentColor = colorResource(R.color.white)
+                contentColor = colorResource(R.color.brand_button_text)
             )
         ) {
-            Text(text = stringResource(R.string.tentar_novoamente))
+            Text(text = stringResource(R.string.tentar_novamente))
         }
     }
 }

@@ -76,7 +76,7 @@ private val SuporteFlowShapes = Shapes(
 fun SupportFlowTheme(content: @Composable () -> Unit) {
     val cores = lightColorScheme(
         primary = colorResource(R.color.brand_blue),
-        onPrimary = colorResource(R.color.white),
+        onPrimary = colorResource(R.color.brand_button_text),
         secondary = colorResource(R.color.brand_navy),
         onSecondary = colorResource(R.color.white),
         background = colorResource(R.color.screen_background),
@@ -87,7 +87,7 @@ fun SupportFlowTheme(content: @Composable () -> Unit) {
         onSurfaceVariant = colorResource(R.color.text_secondary),
         outline = colorResource(R.color.border_card),
         outlineVariant = colorResource(R.color.border_card),
-        error = colorResource(R.color.prioridade_alta),
+        error = colorResource(R.color.action_error),
         surfaceContainerLowest = colorResource(R.color.surface_card),
         surfaceContainerLow = colorResource(R.color.surface_card),
         surfaceContainer = colorResource(R.color.surface_card),

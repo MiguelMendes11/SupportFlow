@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -47,6 +48,7 @@ import com.miguel.supportflow.ui.components.RotuloSecao
 fun FormularioChamadoScreen(
     onVoltarClick: () -> Unit,
     onSalvar: (Chamado) -> Unit,
+    salvando: Boolean,
     modifier: Modifier = Modifier
 ) {
     var titulo by rememberSaveable { mutableStateOf("") }
@@ -72,8 +74,6 @@ fun FormularioChamadoScreen(
     ) {
         CabecalhoDetalhe(
             titulo = stringResource(R.string.novo_chamado),
-            textoVoltar = stringResource(R.string.voltar),
-            contentDescriptionVoltar = stringResource(R.string.cd_voltar),
             aoVoltar = onVoltarClick,
             modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp)
         )
@@ -169,8 +169,11 @@ fun FormularioChamadoScreen(
             Column(modifier = Modifier.padding(16.dp)) {
                 RotuloSecao(texto = stringResource(R.string.label_prioridade))
                 Spacer(modifier = Modifier.height(12.dp))
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Prioridade.values().forEach { opcao ->
+                Column(
+                    modifier = Modifier.selectableGroup(),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Prioridade.entries.forEach { opcao ->
                         OpcaoChip(
                             texto = opcao.rotulo,
                             cor = colorResource(CoresChamado.corDaPrioridade(opcao)),
@@ -182,8 +185,11 @@ fun FormularioChamadoScreen(
                 Spacer(modifier = Modifier.height(20.dp))
                 RotuloSecao(texto = stringResource(R.string.label_status))
                 Spacer(modifier = Modifier.height(12.dp))
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Status.values().forEach { opcao ->
+                Column(
+                    modifier = Modifier.selectableGroup(),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Status.entries.forEach { opcao ->
                         OpcaoChip(
                             texto = opcao.rotulo,
                             cor = colorResource(CoresChamado.corDoStatus(opcao)),
@@ -232,14 +238,14 @@ fun FormularioChamadoScreen(
                         cliente = cliente.trim(),
                         prioridade = prioridade,
                         status = status,
-                        descricao = descricao.trim().ifBlank { null }
+                        descricao = normalizarDescricao(descricao)
                     )
                 )
             },
-            enabled = podeSalvar,
+            enabled = podeSalvar && !salvando,
             colors = ButtonDefaults.buttonColors(
                 containerColor = colorResource(R.color.brand_blue),
-                contentColor = colorResource(R.color.white),
+                contentColor = colorResource(R.color.brand_button_text),
                 disabledContainerColor = colorResource(R.color.border_card),
                 disabledContentColor = colorResource(R.color.text_secondary)
             ),

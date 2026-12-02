@@ -10,14 +10,8 @@ class ChamadoRepositoryImpl(
 
     override fun observeChamados(): Flow<List<Chamado>> = chamadoDao.observeChamados()
 
-    override suspend fun obterPorId(id: Int): Chamado? = chamadoDao.buscarPorId(id)
-
     override suspend fun salvar(chamado: Chamado) {
-        if (chamado.id == 0) {
-            chamadoDao.inserir(chamado)
-        } else {
-            chamadoDao.atualizar(chamado)
-        }
+        chamadoDao.inserir(chamado)
     }
 
     override suspend fun excluir(chamado: Chamado) {

@@ -32,6 +32,8 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -50,6 +52,7 @@ fun ListaChamadosScreen(
     onTentarNovamente: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val rotuloNovoChamado = stringResource(R.string.novo_chamado)
     Box(
         modifier = modifier
             .fillMaxSize()
@@ -114,12 +117,13 @@ fun ListaChamadosScreen(
                     contentDescription = null
                 )
             },
-            text = { Text(text = stringResource(R.string.novo_chamado)) },
+            text = { Text(text = rotuloNovoChamado) },
             containerColor = colorResource(R.color.brand_blue),
-            contentColor = colorResource(R.color.white),
+            contentColor = colorResource(R.color.brand_button_text),
             modifier = Modifier
                 .align(Alignment.BottomEnd)
                 .padding(16.dp)
+                .semantics { contentDescription = rotuloNovoChamado }
         )
     }
 }

@@ -1,5 +1,6 @@
 *.iml
 .gradle
+.kotlin/
 /local.properties
 /.idea/caches
 /.idea/libraries
@@ -15,3 +16,10 @@
 local.properties
 
 .idea/
+
+.env
+.env.*
+*.jks
+*.keystore
+/signing.properties
+/app/signing.properties

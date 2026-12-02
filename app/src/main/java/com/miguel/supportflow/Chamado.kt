@@ -2,7 +2,6 @@ package com.miguel.supportflow
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import java.io.Serializable
 
 enum class Prioridade(val rotulo: String) {
     ALTA("Alta"),
@@ -25,4 +24,6 @@ data class Chamado(
     val prioridade: Prioridade,
     val status: Status,
     val descricao: String? = null
-) : Serializable
+)
+
+internal fun normalizarDescricao(descricao: String): String? = descricao.trim().ifBlank { null }

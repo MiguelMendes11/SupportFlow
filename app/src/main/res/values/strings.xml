@@ -18,11 +18,15 @@
     <string name="novo_chamado">Novo chamado</string>
     <string name="lista_vazia_subtitulo">Toque no botão Novo chamado para criar o primeiro chamado.</string>
     <string name="erro_carregamento">Não foi possível carregar os chamados.</string>
-    <string name="tentar_novoamente">Tentar novamente</string>
+    <string name="tentar_novamente">Tentar novamente</string>
     <string name="cd_carregando">Carregando chamados</string>
     <string name="detalhe_nao_encontrado">Chamado não encontrado</string>
     <string name="excluir_chamado">Excluir chamado</string>
     <string name="excluir_chamado_titulo">Excluir chamado?</string>
     <string name="excluir_chamado_mensagem">Tem certeza de que deseja excluir este chamado? Esta ação não pode ser desfeita.</string>
     <string name="cancelar">Cancelar</string>
+    <string name="chamado_salvo">Chamado salvo.</string>
+    <string name="chamado_excluido">Chamado excluído.</string>
+    <string name="erro_salvar">Não foi possível salvar. Tente novamente.</string>
+    <string name="erro_excluir">Não foi possível excluir. Tente novamente.</string>
 </resources>

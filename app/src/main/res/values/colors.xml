@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
     <!-- Identidade visual: azul-marinho / azul -->
     <color name="brand_navy">#0D2B4E</color>
     <color name="brand_navy_light">#12467F</color>
     <color name="brand_blue">#1E6FD9</color>
+    <color name="brand_button_text">#FFFFFF</color>
+    <color name="action_error">#D32F2F</color>
     <color name="brand_blue_text">#155AB6</color>
 
-    <color name="primary">#1565C0</color>
 
     <!-- Superfícies -->
     <color name="screen_background">#F2F6FB</color>
@@ -20,16 +20,13 @@
     <color name="text_heading">#0D2B4E</color>
     <color name="text_primary">#16283D</color>
     <color name="text_secondary">#5B6B80</color>
-    <color name="text_on_navy">#FFFFFF</color>
     <color name="text_on_navy_muted">#B9CDE8</color>
 
     <!-- Superfícies de apoio -->
     <color name="logo_tile_background">#24FFFFFF</color>
     <color name="card_icon_tile_background">#E7EFFB</color>
-    <color name="card_pressed_overlay">#140D2B4E</color>
     <color name="field_group_background">#F2F6FB</color>
 
-    <color name="on_surface_secondary">#5E5E5E</color>
 
     <!-- Badges: prioridade -->
     <color name="prioridade_alta">#D32F2F</color>
