@@ -52,7 +52,7 @@ Assim, a UI não acessa o banco diretamente: ela conversa com o ViewModel, que c
 
 ## Como executar o projeto
 
-1. Clone o repositório, selecione a branch `etapa-2-final` e abra a pasta que contém `settings.gradle.kts`.
+1. Clone o repositório, use a branch padrão `main` e abra a pasta que contém `settings.gradle.kts`.
 2. Use o Android Studio Quail 3 (2026.1.3) ou outra versão com suporte ao AGP 9.3. Pelo SDK Manager, instale o Android SDK Platform 37 e o Android SDK Build-Tools 36.0.0. Instale também o Android SDK Platform-Tools para executar no dispositivo.
 3. Em **Settings > Build, Execution, Deployment > Build Tools > Gradle**, selecione um JDK 25 como **Gradle JDK**. O JBR 25.0.2 do Quail 3 foi usado na verificação. Use o Gradle Wrapper do projeto e execute **Sync Project with Gradle Files**.
 4. Na primeira sincronização, permita acesso a `services.gradle.org` e aos redirecionamentos da distribuição, ao Gradle Plugin Portal, ao Google Maven e ao Maven Central. O Wrapper baixa o Gradle e verifica o SHA-256 configurado.
